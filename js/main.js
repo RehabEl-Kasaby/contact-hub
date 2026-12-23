@@ -11,7 +11,7 @@ var addContactModal = document.getElementById('addContactModal');
 var contactList = [];
 var isFavoriteValue = 0;
 var isEmergencyValue = 0;
-var modal = bootstrap.Modal.getInstance(addContactModal);
+var modal = bootstrap.Modal.getOrCreateInstance(addContactModal);
 
 if (localStorage.getItem('contactsArray') != null) {
     contactList = JSON.parse(localStorage.getItem('contactsArray'));
