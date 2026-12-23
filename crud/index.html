@@ -5,7 +5,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>ContactHub - Smart Contact Manager</title>
-
+    <!-- web site icon -->
+    <link rel="icon" href="./Images/web-icon.png">
     <!-- Bootstrap CSS -->
     <link rel="stylesheet" href="css/bootstrap.min.css" />
     <!-- Font Awesome for Icons -->
@@ -274,19 +275,19 @@
 
                         <div class="form-group">
                             <label for="fullName">Full Name <span class="required">*</span></label>
-                            <input type="text" class="form-control" id="fullName" placeholder="Enter full name" required />
+                            <input oninput="validateName()" type="text" class="form-control" id="fullName" placeholder="Enter full name" required />
                             <div class="invalid-feedback">Please enter a valid name</div>
                         </div>
 
                         <div class="form-group">
                             <label for="phoneNumber">Phone Number <span class="required">*</span></label>
-                            <input type="tel" class="form-control" id="phoneNumber" placeholder="e.g., 01012345678" required />
+                            <input oninput="validatePhone()" type="tel" class="form-control" id="phoneNumber" placeholder="e.g., 01012345678" required />
                             <div class="invalid-feedback">Please enter a valid phone number</div>
                         </div>
 
                         <div class="form-group">
                             <label for="emailAddress">Email Address</label>
-                            <input type="email" class="form-control" id="emailAddress" placeholder="name@example.com" />
+                            <input oninput="validateEmail()" type="email" class="form-control" id="emailAddress" placeholder="name@example.com" />
                             <div class="invalid-feedback">Please enter a valid email</div>
                         </div>
 
