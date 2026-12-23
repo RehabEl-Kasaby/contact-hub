@@ -403,30 +403,26 @@ function updateContact() {
 
 // ================================ Validation ===================================
 
-function validateForm() {
-    var isValid = true;
-
-    if (fullName.value.trim() === '') {
-        fullName.classList.add('is-invalid');
-        isValid = false;
-    } else {
-        fullName.classList.remove('is-invalid');
-    }
-
-    if (!/^01[0125][0-9]{8}$/.test(phoneNumber.value.trim())) {
-        phoneNumber.classList.add('is-invalid');
-        isValid = false;
-    } else {
-        phoneNumber.classList.remove('is-invalid');
-    }
-
-    var email = emailAddress.value.trim();
-    if (email !== '' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        emailAddress.classList.add('is-invalid');
-        isValid = false;
-    } else {
-        emailAddress.classList.remove('is-invalid');
-    }
-
+function validateName() {
+    var isValid = /^[A-Za-z\u0600-\u06FF\s]{3,}$/.test(fullName.value.trim());
+    fullName.classList.toggle('is-invalid', !isValid);
     return isValid;
+}
+
+function validatePhone() {
+    var isValid = /^01[0125][0-9]{8}$/.test(phoneNumber.value.trim());
+    phoneNumber.classList.toggle('is-invalid', !isValid);
+    return isValid;
+}
+
+function validateEmail() {
+    var email = emailAddress.value.trim();
+    var isValid = email === '' || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    emailAddress.classList.toggle('is-invalid', !isValid);
+    return isValid;
+}
+
+function validateForm() {
+    var results = [validateName(), validatePhone(), validateEmail()];
+    return results.every(Boolean);
 }
